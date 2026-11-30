@@ -6,7 +6,7 @@
 const CONFIG = {
   correo: "impresiones.los3deseos@gmail.com",
   etsy: "https://www.etsy.com/shop/Los3Deseos",
-  oferta: { porcentaje: 20, nombre: "Black Friday", desde: "2026-11-23", hasta: "2026-12-01" },
+  oferta: { porcentaje: 20, nombre: "Black Friday", desde: "2026-11-23", hasta: "2026-12-02" },
   navidad: { pedirAntesDe: "2026-12-10" },
   festivos: ["2026-12-08", "2026-12-25", "2027-01-01", "2027-01-06"],
   fabricacion: { min: 3, max: 5 }, // días laborables
