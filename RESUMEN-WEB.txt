@@ -1,6 +1,6 @@
 RESUMEN DE LA WEB - AURA Lights
 Lámparas de mesa impresas en 3D en Málaga
-Actualizado: 26/11/2026
+Actualizado: 30/11/2026
 ==============================================================
 
 QUÉ ES
@@ -12,7 +12,23 @@ manda a Etsy para comprar.
 Es una web sencilla (HTML, CSS y JavaScript), sin instalar nada: basta con
 abrir index.html en el navegador.
 
-Está en GitHub: https://github.com/boluno3-gif/web-los3deseos (rama main).
+Está en GitHub: https://github.com/boluno3-gif/aura-web (rama main).
+
+Dirección pública (dominio propio): http://www.auralights.es
+  - Versión móvil directa: http://www.auralights.es/movil.html
+  - Se publica con GitHub Pages: cada vez que se sube un cambio a GitHub,
+    la web se actualiza sola en uno o dos minutos.
+  - El dominio se compró en Hostinger. En Hostinger (DNS/Nameservers ->
+    Registros DNS) están puestos estos registros:
+      A     @    185.199.108.153
+      A     @    185.199.109.153
+      A     @    185.199.110.153
+      A     @    185.199.111.153
+      CNAME www  boluno3-gif.github.io
+  - En GitHub (Settings -> Pages -> Custom domain) pone www.auralights.es.
+    El archivo CNAME del proyecto guarda ese dominio: no hay que borrarlo.
+  - auralights.es (sin www) y la dirección antigua de github.io llevan solas
+    a www.auralights.es.
 
 Idiomas: español (por defecto) e inglés, con el selector ES / EN de la
 cabecera. El navegador recuerda el idioma elegido. También se puede abrir
@@ -36,6 +52,33 @@ DOS VERSIONES: ORDENADOR Y MÓVIL
 
   Para ver la versión móvil en el ordenador: abrir movil.html, pulsar F12
   y luego Ctrl+Shift+M.
+
+  La elección entre web y móvil se hace al cargar la página: hasta 760 px
+  de ancho va a movil.html; desde 761 px se queda en index.html. Si alguien
+  abre movil.html en un ordenador, no le devuelve a la web.
+
+
+TAMAÑOS DE PANTALLA (RESPONSIVE)
+--------------------------------
+  Las dos versiones se adaptan al ancho de la pantalla. Revisado el
+  30/11/2026 a 1440, 1180, 1020, 940, 800, 700 y 390 px.
+
+  Versión web (index.html):
+    Más de 1300 px   Menú completo arriba. Destacadas: 5 lámparas en fila.
+    1181-1300 px     Igual, pero en Destacadas el botón Comprar va debajo
+                     del precio (si no, se cortaba).
+    1021-1180 px     El menú pasa a botón hamburguesa (el completo no cabía)
+                     y no se ve "Tienda en Etsy" arriba. Destacadas: 5 en
+                     fila, con Comprar debajo del precio.
+    761-1020 px      Destacadas en 3 columnas y aparece Aurora (6 lámparas,
+                     2 filas completas). Colección en 2 columnas.
+  Versión móvil (movil.html):
+    Hasta 760 px     Diseño propio del móvil (ver cada sección más abajo).
+    Hasta 560 px     Colección en 2 columnas pequeñas, sin medidas.
+
+  En pantallas más estrechas que la foto de "De día a noche" (tablets y
+  portátiles pequeños), la foto se recorta por igual a cada lado para que
+  Aurora quede en el centro.
 
 
 ARCHIVOS
@@ -95,8 +138,8 @@ LAS LÁMPARAS (6)
     1 apagada, 2 cálida, 3 neutra, 4 fría, 5 detalle, 6 con texto.
     Aurora tiene 5 (sin detalle: la 5 es la de texto).
   Las imágenes cuadradas (las de texto) se ven enteras, sin recortar.
-  Las infografías con texto ya dicen "AURA DESIGN" (sin Los3Deseos, "Mini"
-  ni "Pide un deseo").
+  Las infografías con texto dicen "AURA DESIGN" (sin Los3Deseos, "Mini"
+  ni "Pide un deseo"). Hay que rehacerlas para que digan AURA LIGHTS.
 
 
 RECORRIDO DE LA PÁGINA (de arriba abajo)
@@ -105,7 +148,8 @@ RECORRIDO DE LA PÁGINA (de arriba abajo)
    Barra flotante con forma de píldora: logo, menú (Colección, Nosotros,
    El taller, Preguntas, Contacto), selector ES / EN, Instagram y botón
    "Tienda en Etsy". Es negra arriba del todo y pasa a crema al bajar. En
-   el móvil, el menú se abre con un botón de hamburguesa.
+   el móvil, y en la web por debajo de 1180 px, el menú se abre con un
+   botón de hamburguesa.
 
 2. PORTADA
    Foto de una mano acercándose a una lámpara encendida. Texto:
@@ -121,9 +165,13 @@ RECORRIDO DE LA PÁGINA (de arriba abajo)
    Fotos de estudio que al llegar están oscuras y, al bajar, se van
    iluminando una tras otra. Cada tarjeta lleva nombre, precio y botón
    "Comprar"; al pulsarla se abre la ficha.
-   - Ordenador: Lamas, Ola, Seda, Ópalo y Marea, en 5 columnas.
-   - Móvil: seis fotos (Aurora en tercera posición) en dos columnas
-     escalonadas, con alturas distintas.
+   - Ordenador: Lamas, Ola, Seda, Ópalo y Marea, en 5 columnas. Cuando la
+     pantalla es más estrecha (1020 px o menos) pasan a 3 columnas y se
+     añade Aurora, para que no quede un hueco.
+   - Móvil: mosaico de seis fotos. Arriba, Lamas en una tarjeta ancha (foto
+     a la izquierda, texto a la derecha); en medio, Ola y Ópalo a la
+     izquierda y Aurora y Seda a la derecha, con alturas alternas; abajo,
+     Marea en tarjeta ancha (texto a la izquierda, foto a la derecha).
 
 4. DE DÍA A NOCHE
    Escena a pantalla completa que se queda fija mientras se baja: la foto
@@ -138,9 +186,13 @@ RECORRIDO DE LA PÁGINA (de arriba abajo)
 5. LA COLECCIÓN: "Seis esculturas que dan luz" (recuadro negro)
    Debajo: "Apagadas son esculturas. / Encendidas, la luz se cuela entre
    las capas y dibuja sombras suaves por toda la habitación."
-   Rejilla de 3 + 3 lámparas con fotos de estudio. En el ordenador, al
-   pasar el ratón la lámpara se enciende; en el móvil se encienden solas al
-   pasar por el centro. Precio y etiqueta "-20 %" en ámbar.
+   Rejilla de 3 + 3 lámparas con fotos de estudio. Precio y etiqueta
+   "-20 %" en ámbar.
+   - Ordenador: al pasar el ratón la lámpara se enciende (sin letrero). Si
+     la web se abre en una tablet, se encienden solas al pasar por el
+     centro de la pantalla.
+   - Móvil: cada foto tiene un botón "encender" abajo a la derecha. Al
+     tocarlo sale la foto encendida y el botón pasa a "apagar".
    Cada una tiene "Ver detalles" (ficha) y "Comprar" (Etsy).
 
 6. NUESTRA HISTORIA: "Así nace un aura"
@@ -181,11 +233,15 @@ RECORRIDO DE LA PÁGINA (de arriba abajo)
    - Móvil: la sección se queda fija en la pantalla y, al ir bajando, se
      abre la siguiente lámpara y se cierran las demás (Aurora, Lamas, Ola,
      Seda, Ópalo, Marea). Al tocar una franja cerrada, baja hasta ella.
+     Las fotos empiezan justo debajo de la sección anterior, sin franja
+     oscura encima.
 
 10. OPINIONES: "Lo que dicen nuestros clientes"
     Reseñas de clientes en tarjetas, con estrellas, texto, nombre, lámpara
-    y fecha, y el enlace "Ver todas las reseñas en Etsy". Ahora mismo está
-    la de Karin (25/11/2026, 5 estrellas). En el móvil, más pequeñas.
+    y fecha, y el enlace "Ver todas las reseñas en Etsy". Ahora mismo hay
+    dos, la más reciente primero: Fernando (30/11/2026, 5 estrellas,
+    lámpara seta estriada) y Karin (25/11/2026, 5 estrellas). En el móvil,
+    más pequeñas.
 
 11. PREGUNTAS FRECUENTES: "Todo lo que nos preguntáis" (recuadro negro)
     Ocho preguntas desplegables: encendido y tonos, enchufe, calor, dejarla
@@ -212,7 +268,7 @@ FICHA DE PRODUCTO (ventana emergente)
 
 COSAS AUTOMÁTICAS
 -----------------
-  - OFERTA: entre el 23/11/2026 y el 01/12/2026 (Black Friday) se aplica
+  - OFERTA: entre el 23/11/2026 y el 02/12/2026 (Black Friday) se aplica
     un 20 % de descuento. Se ve el precio tachado, el rebajado y la etiqueta
     "-20 %". Al terminar la fecha, los precios vuelven solos a la normalidad.
   - FECHA DE ENTREGA: se calcula cada día con la fecha del visitante:
@@ -232,9 +288,10 @@ CÓMO CAMBIAR LO MÁS HABITUAL
     (el campo "fotos" indica cuántas fotos tiene su carpeta).
   - Oferta (porcentaje, nombre y fechas): CONFIG -> oferta.
   - Plazos de fabricación y envío, festivos: CONFIG.
-  - Lámparas del panel "Destacadas": lista VITRINA (Aurora solo sale en
-    el móvil).
-  - Reseñas: lista RESENAS. Para añadir una, se copia la de Karin y se
+  - Lámparas del panel "Destacadas": lista VITRINA. Aurora lleva la marca
+    "extra": en la web solo sale cuando las Destacadas pasan a 3 columnas;
+    en el móvil sale siempre.
+  - Reseñas: lista RESENAS. Para añadir una, se copia una de las que hay y se
     cambian nombre, fecha (año-mes-día), estrellas, lámpara y texto (en
     español y en inglés).
   - Preguntas frecuentes: lista PREGUNTAS (en español y en inglés).
@@ -245,6 +302,9 @@ CÓMO CAMBIAR LO MÁS HABITUAL
   Textos fijos de la página:
   - Si un cambio debe salir en las dos versiones, hay que hacerlo en
     index.html y también en movil.html.
+  Publicar los cambios:
+  - Subirlos a GitHub (rama main). La web de auralights.es se actualiza
+    sola en uno o dos minutos. Para ver el cambio: Ctrl+F5.
 
 
 PENDIENTE O A REVISAR
@@ -252,10 +312,32 @@ PENDIENTE O A REVISAR
   - La tienda de Etsy, el Instagram (@los3deseos_) y el correo siguen con
     el nombre antiguo; si se renombran, hay que actualizar los enlaces.
   - El vídeo assets/video/portada.mp4 está en la carpeta pero no se usa.
-  - La oferta de Black Friday termina el 01/12/2026. Para Navidad hay
+  - HTTPS: falta activar "Enforce HTTPS" en GitHub (Settings -> Pages)
+    cuando GitHub tenga listo el certificado. Hasta entonces la web se ve
+    con http:// y el navegador avisa de "No seguro".
+  - La oferta de la web dura hasta el 02/12/2026: hay que alargarla también
+    en Etsy, para que coincidan.
+  - Rehacer las infografías con texto para que digan AURA LIGHTS.
+  - La oferta de Black Friday termina el 02/12/2026. Para Navidad hay
     preparada una fecha límite de pedido (10/12/2026), pero ahora mismo
     no se muestra en la página.
   - El festivo más lejano de la lista es el 06/01/2027; habrá que añadir
     los del resto de 2027.
   - Quedó a medias retocar las fotos de "Elige tu luz" con fondo neutro
     (la lámpara parecía flotar).
+
+
+CAMBIOS DEL 30/11/2026
+----------------------
+  - Nueva reseña de Fernando (lámpara seta estriada, 5 estrellas).
+  - La web ya está en el dominio propio www.auralights.es (Hostinger +
+    GitHub Pages).
+  - El nombre pasa de AURA Design a AURA Lights en las dos versiones
+    (logo, título de la pestaña, pie de página y versión en inglés).
+  - Oferta del 20 % alargada hasta el 02/12/2026.
+  - Móvil: Destacadas en mosaico, botón encender/apagar en la colección y
+    sin franja oscura encima de las tiras de las seis lámparas.
+  - Web: fuera el letrero "encender" de la colección.
+  - Web, pantallas medianas: menú hamburguesa por debajo de 1180 px, Aurora
+    en Destacadas cuando pasan a 3 columnas, botón Comprar debajo del
+    precio entre 1021 y 1300 px y Aurora centrada en "De día a noche".
