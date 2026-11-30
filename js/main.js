@@ -121,15 +121,21 @@ function entregaEstimada() {
 /* ---------- colección ---------- */
 function pintarColeccion() {
   const etiqueta = ofertaActiva() ? `<span class="etiqueta">−${CONFIG.oferta.porcentaje} %</span>` : "";
+  // En la web la lámpara se enciende al pasar el ratón, sin letrero;
+  // en el móvil es un botón aparte que enciende y apaga la lámpara
+  const movil = document.documentElement.dataset.version === "movil";
+  const fotoTarjeta = (l) => `
+        <button class="tarjeta-foto" data-abrir="${l.id}" data-lampara="${l.id}" aria-label="${t("Ver", "View")} ${l.nombre}">
+          ${etiqueta}
+          ${l.distintivo ? `<span class="etiqueta etiqueta-suave">${l.distintivo}</span>` : ""}
+          <img src="${fotoEstudio(l, "apagada")}" alt="${t(`Lámpara ${l.nombre} apagada`, `${l.nombre} lamp switched off`)}" loading="lazy" />
+          <img class="encendida" src="${fotoEstudio(l, "encendida")}" alt="" aria-hidden="true" loading="lazy" />
+        </button>`;
   $("#rejilla").innerHTML = LAMPARAS.map((l, i) => `
     <article class="tarjeta aparece" style="transition-delay:${(i % 4) * 80}ms">
-      <button class="tarjeta-foto" data-abrir="${l.id}" data-lampara="${l.id}" aria-label="${t("Ver", "View")} ${l.nombre}">
-        ${etiqueta}
-        ${l.distintivo ? `<span class="etiqueta etiqueta-suave">${l.distintivo}</span>` : ""}
-        <img src="${fotoEstudio(l, "apagada")}" alt="${t(`Lámpara ${l.nombre} apagada`, `${l.nombre} lamp switched off`)}" loading="lazy" />
-        <img class="encendida" src="${fotoEstudio(l, "encendida")}" alt="" aria-hidden="true" loading="lazy" />
-        <span class="interruptor">${t("encender", "switch on")}</span>
-      </button>
+      ${movil ? `<div class="tarjeta-marco">${fotoTarjeta(l)}
+        <button class="interruptor" type="button" aria-pressed="false" aria-label="${t("Encender", "Switch on")} ${l.nombre}">${t("encender", "switch on")}</button>
+      </div>` : fotoTarjeta(l)}
       <div class="tarjeta-info">
         <div><h3>${l.nombre}</h3><span class="tarjeta-medidas">${l.medidas}</span></div>
         <span class="precio">${precioHTML(l)}</span>
@@ -139,6 +145,16 @@ function pintarColeccion() {
         <a href="${enlaceEtsy(l)}" target="_blank" rel="noopener">${t("Comprar", "Buy")} →</a>
       </div>
     </article>`).join("");
+
+  // Móvil: el botón de cada tarjeta enciende y apaga la lámpara (cambia a la foto encendida)
+  if (movil) $$("#rejilla .interruptor").forEach((b) => b.addEventListener("click", () => {
+    const tarjeta = b.closest(".tarjeta");
+    const on = tarjeta.classList.toggle("encendida");
+    const nombre = tarjeta.querySelector("h3").textContent;
+    b.textContent = on ? t("apagar", "switch off") : t("encender", "switch on");
+    b.setAttribute("aria-pressed", on);
+    b.setAttribute("aria-label", `${on ? t("Apagar", "Switch off") : t("Encender", "Switch on")} ${nombre}`);
+  }));
 }
 
 /* ---------- abanico: franjas de las seis lámparas; la que señalas se ensancha ---------- */
@@ -402,9 +418,9 @@ function iniciarApariciones() {
     entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visible"); obs.unobserve(en.target); } });
   }, { threshold: 0.12 });
   $$(".aparece").forEach((el) => obs.observe(el));
-
-  // En pantallas táctiles no hay hover: la lámpara se enciende al pasar por el centro.
-  if (matchMedia("(hover: none)").matches) {
+  // Web en pantallas táctiles (no hay hover): la lámpara se enciende al pasar por el centro.
+  // En la versión móvil no: allí se encienden con su botón (ver pintarColeccion).
+  if (matchMedia("(hover: none)").matches && document.documentElement.dataset.version !== "movil") {
     const luz = new IntersectionObserver((entradas) => {
       entradas.forEach((en) => en.target.classList.toggle("encendida", en.isIntersecting));
     }, { rootMargin: "-35% 0px -35% 0px" });
