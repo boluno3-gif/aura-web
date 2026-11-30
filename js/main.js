@@ -53,6 +53,10 @@ if (EN) LAMPARAS.forEach((l) => { l.medidas = l.medidas.replace(/(\d),(\d)/g, "$
 // Reseñas de Etsy. Para añadir una, copia un bloque y cambia los datos.
 // fecha en formato año-mes-día; texto y lámpara en español y en inglés.
 const RESENAS = [
+  { nombre: "Fernando", fecha: "2026-11-30", estrellas: 5,
+    lampara: t("Lámpara seta estriada", "Ribbed mushroom lamp"),
+    texto: t("Lo compré para mi hija y le encantó. Exactamente como en la foto. Además un trato excepcional durante todo el seguimiento del pedido. Repetiré sin duda",
+             "I bought it for my daughter and she loved it. Exactly like the photo. Exceptional service throughout the whole order, too. I'll definitely buy again") },
   { nombre: "Karin", fecha: "2026-11-25", estrellas: 5,
     lampara: t("Lámpara lunar personalizada", "Personalised moon lamp"),
     texto: t("El artículo es exactamente como se describe, ¡simplemente excelente! 👌😊",
