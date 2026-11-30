@@ -1,4 +1,4 @@
-# AURA Design
+# AURA Lights
 
 Web de lámparas de mesa impresas en 3D en Málaga.
 

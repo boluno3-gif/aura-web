@@ -1,5 +1,5 @@
 /* =========================================================
-   AURA Design · idiomas (español por defecto, inglés opcional)
+   AURA Lights · idiomas (español por defecto, inglés opcional)
    - El HTML está escrito en español.
    - Si el visitante elige EN, este archivo cambia los textos fijos
      de la página buscando cada frase en español y poniendo su traducción.
@@ -148,7 +148,7 @@ const TEXTOS = [
 
 // Textos de atributos (alt, aria-label…): [español, inglés]
 const ATRIBUTOS = [
-  ["AURA Design. Inicio", "AURA Design. Home"],
+  ["AURA Lights. Inicio", "AURA Lights. Home"],
   ["Principal", "Main"],
   ["Abrir menú", "Open menu"],
   ["Una mano se acerca a una lámpara escultórica encendida", "A hand reaches towards a lit sculptural lamp"],
@@ -171,7 +171,7 @@ function traducirPagina() {
   document.documentElement.lang = IDIOMA;
   if (!EN) return;
 
-  document.title = "AURA Design · 3D-printed lamps from Málaga";
+  document.title = "AURA Lights · 3D-printed lamps from Málaga";
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.content = "Designer table lamps, 3D printed to order in Málaga. Dimmable LED light in three tones: warm, neutral or cool. Free shipping in Spain.";
 

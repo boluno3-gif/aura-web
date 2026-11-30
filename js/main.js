@@ -1,5 +1,5 @@
 /* =========================================================
-   AURA Design · lógica de la web
+   AURA Lights · lógica de la web
    Para cambiar precios, oferta o lámparas, edita CONFIG y LAMPARAS.
    ========================================================= */
 
@@ -207,7 +207,7 @@ function pintarDestacadas() {
 const VITRINA = [
   ["lamas", "lamas.jpg"],
   ["ola-doble", "ola-doble.jpg"],
-  ...(document.documentElement.dataset.version === "movil" ? [["aurora", "aurora.jpg"]] : []), // solo en el móvil
+  ["aurora", "aurora.jpg", "extra"], // en la web solo sale cuando no caben las cinco en una fila (ver styles.css)
   ["seda", "seda.jpg"],
   ["opalo-mini", "opalo.jpg"],
   ["marea-mini", "marea.jpg"],
@@ -215,10 +215,10 @@ const VITRINA = [
 
 function pintarVitrina() {
   const etiqueta = ofertaActiva() ? `<span class="etiqueta">−${CONFIG.oferta.porcentaje} %</span>` : "";
-  $("#vitrina-fila").innerHTML = VITRINA.map(([id, archivo]) => {
+  $("#vitrina-fila").innerHTML = VITRINA.map(([id, archivo, extra]) => {
     const l = LAMPARAS.find((x) => x.id === id);
     return `
-      <article class="foco">
+      <article class="foco${extra ? " foco-extra" : ""}">
         <button class="foco-abrir" data-abrir="${l.id}" aria-label="${t("Ver", "View")} ${l.nombre}"></button>
         ${etiqueta}
         <img src="assets/fotos/vitrina/${archivo}" alt="${t(`Lámpara ${l.nombre} encendida`, `${l.nombre} lamp switched on`)}" loading="lazy" />        <div class="foco-info">
@@ -233,13 +233,14 @@ function iniciarVitrina() {
   const panel = $(".vitrina-panel");
   const focos = $$(".foco");
   if (reduceMovimiento) { focos.forEach((f) => f.style.setProperty("--luz", 1)); return; }
-  const n = focos.length;
   const actualizar = () => {
     const r = panel.getBoundingClientRect();
     // 0 cuando el panel asoma por abajo; 1 cuando ya está bien dentro de la pantalla
     const p = (innerHeight * 0.85 - r.top) / (r.height * 0.5 + innerHeight * 0.35);
-    // Cada lámpara se enciende poco a poco en su tramo, una detrás de otra (los tramos se solapan un poco)
-    focos.forEach((f, i) => {
+    // Cada lámpara se enciende poco a poco en su tramo, una detrás de otra (los tramos se solapan un poco).
+    // Solo cuentan las que se ven (Aurora se oculta en la web ancha)
+    const visibles = focos.filter((f) => f.offsetParent !== null), n = visibles.length;
+    visibles.forEach((f, i) => {
       const inicio = i / (n + 1), tramo = 2 / (n + 1);
       const luz = Math.min(1, Math.max(0, (p - inicio) / tramo));
       f.style.setProperty("--luz", luz.toFixed(3));

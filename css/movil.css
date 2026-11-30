@@ -1,5 +1,5 @@
 /* =========================================================
-   AURA Design · estilos
+   AURA Lights · estilos
    Paleta y tipografías tomadas de la marca actual.
    ========================================================= */
 :root {
@@ -137,7 +137,7 @@ h1 em, h2 em, h3 em {
 .logo-texto { display: flex; flex-direction: column; line-height: 1; }
 .logo-nombre { display: inline-flex; flex-direction: column; white-space: nowrap; letter-spacing: 0; }
 .logo-nombre b { font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .16em; margin-right: -.16em; }
-/* "design" debajo de AURA: mayúsculas pequeñas, separadas, con una línea a la izquierda */
+/* "lights" debajo de AURA: mayúsculas pequeñas, separadas, con una línea a la izquierda */
 .logo-nombre i {
   display: flex; align-items: center; gap: 8px; margin-top: 5px; margin-right: -.34em;
   font-family: var(--display); font-style: normal; font-weight: 400; font-size: 10px;

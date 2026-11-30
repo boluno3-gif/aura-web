@@ -1,4 +1,4 @@
-RESUMEN DE LA WEB - AURA Design
+RESUMEN DE LA WEB - AURA Lights
 Lámparas de mesa impresas en 3D en Málaga
 Actualizado: 26/11/2026
 ==============================================================
@@ -67,7 +67,7 @@ ARCHIVOS
 
 IDENTIDAD VISUAL
 ----------------
-  - Nombre: AURA design. Logo en texto: "AURA" con "design" debajo.
+  - Nombre: AURA Lights. Logo en texto: "AURA" con "lights" debajo.
   - Colores: crema y papel de fondo, marrón oscuro para el texto, negro en
     las zonas oscuras y toques de terracota y ámbar (#E2B48A).
   - Tipografías: DM Serif Display para los títulos, Instrument Serif en

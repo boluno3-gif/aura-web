@@ -1,5 +1,5 @@
 /* =========================================================
-   AURA Design · estilos
+   AURA Lights · estilos
    Paleta y tipografías tomadas de la marca actual.
    ========================================================= */
 :root {
@@ -85,7 +85,7 @@ h1 em, h2 em, h3 em {
 .boton:hover span { transform: translateX(4px); }
 .boton-claro { background: var(--crema); color: var(--oscuro); }
 .boton-claro:hover { background: var(--ambar); }
-.boton-pequeno { padding: 10px 18px; font-size: 14px; }
+.boton-pequeno { padding: 10px 18px; font-size: 14px; white-space: nowrap; }
 
 .enlace-flecha {
   display: inline-flex; gap: 8px; align-items: center;
@@ -137,7 +137,7 @@ h1 em, h2 em, h3 em {
 .logo-texto { display: flex; flex-direction: column; line-height: 1; }
 .logo-nombre { display: inline-flex; flex-direction: column; white-space: nowrap; letter-spacing: 0; }
 .logo-nombre b { font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: .16em; margin-right: -.16em; }
-/* "design" debajo de AURA: mayúsculas pequeñas, separadas, con una línea a la izquierda */
+/* "lights" debajo de AURA: mayúsculas pequeñas, separadas, con una línea a la izquierda */
 .logo-nombre i {
   display: flex; align-items: center; gap: 8px; margin-top: 5px; margin-right: -.34em;
   font-family: var(--display); font-style: normal; font-weight: 400; font-size: 10px;
@@ -149,7 +149,7 @@ h1 em, h2 em, h3 em {
   letter-spacing: .14em; text-transform: none; opacity: .75; margin-top: 4px;
 }
 .menu { display: flex; gap: 40px; }
-.menu a { text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; position: relative; }
+.menu a { white-space: nowrap; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; position: relative; }
 .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
 .menu a:hover::after { transform: scaleX(1); transform-origin: left; }
 .cabecera-acciones { display: flex; align-items: center; gap: 14px; }
@@ -276,6 +276,10 @@ h1 em, h2 em, h3 em {
   transition: background .3s, color .3s;
 }
 .foco-comprar:hover { background: var(--crema); color: var(--oscuro); }
+/* Aurora (foco-extra) solo aparece cuando las Destacadas pasan a 3 columnas: así son 6 y no queda hueco */
+@media (min-width: 1021px) { .foco-extra { display: none; } }
+/* Cinco columnas estrechas (1021-1300 px): el botón Comprar no cabe al lado del precio, va debajo */
+@media (min-width: 1021px) and (max-width: 1300px) { .foco-info { flex-direction: column; align-items: flex-start; gap: 10px; } }
 @media (max-width: 1020px) { .vitrina-fila { grid-template-columns: repeat(3, 1fr); } }@media (max-width: 560px) {
   .vitrina-fila { grid-template-columns: repeat(2, 1fr); }
   .foco-info { flex-direction: column; align-items: flex-start; }
@@ -295,6 +299,9 @@ h1 em, h2 em, h3 em {
 .anochecer-fondo { position: absolute; inset: 0; }
 .anochecer-fondo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 25% center; }
 .anochecer-fondo .encendida { opacity: var(--p); }
+/* Pantallas más estrechas que la foto (tablets, portátiles pequeños): la foto se recorta por los lados.
+   Se recorta por igual a cada lado, para que Aurora, que está en el centro de la foto, quede en medio */
+@media (max-aspect-ratio: 16/10) { .anochecer-fondo img { object-position: 50% center; } }
 /* Sombra suave en la esquina inferior izquierda para que el texto claro se lea */
 .anochecer-fondo::after {
   content: ""; position: absolute; inset: 0;
@@ -597,7 +604,9 @@ h1 em, h2 em, h3 em {
   .pasos { grid-template-columns: 1fr 1fr; }
   .pie-rejilla { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 860px) {
+/* Cabecera: por debajo de 1180 px el menú completo no cabe en una línea
+   (se montaba sobre el logo y el botón de Etsy se salía): pasa a hamburguesa */
+@media (max-width: 1180px) {
   .menu {
     position: fixed; inset: 0 0 auto 0; top: 0; padding: 100px 24px 40px;
     background: var(--crema); color: var(--oscuro);
@@ -613,6 +622,8 @@ h1 em, h2 em, h3 em {
   .cabecera.menu-abierto { color: var(--oscuro); }
   .hamburguesa { display: block; }
   .cabecera-acciones .boton-pequeno { display: none; }
+}
+@media (max-width: 860px) {
   /* Móvil: la lámpara se centra en la foto y el texto va abajo, sobre un velo */
   .anochecer-fijo { align-items: flex-end; padding: 0 max(20px, 4vw) 80px; }
   .anochecer-fondo img { object-position: 50% center; }
