@@ -138,8 +138,9 @@ LAS LÁMPARAS (6)
     1 apagada, 2 cálida, 3 neutra, 4 fría, 5 detalle, 6 con texto.
     Aurora tiene 5 (sin detalle: la 5 es la de texto).
   Las imágenes cuadradas (las de texto) se ven enteras, sin recortar.
-  Las infografías con texto dicen "AURA DESIGN" (sin Los3Deseos, "Mini"
-  ni "Pide un deseo"). Hay que rehacerlas para que digan AURA LIGHTS.
+  Las infografías con texto dicen "AURA LIGHTS" (sin Los3Deseos, "Mini"
+  ni "Pide un deseo"). El 01/12/2026 se cambió "AURA DESIGN" por
+  "AURA LIGHTS" con la misma letra (Jost) y el mismo color.
 
 
 RECORRIDO DE LA PÁGINA (de arriba abajo)
@@ -317,7 +318,6 @@ PENDIENTE O A REVISAR
     con http:// y el navegador avisa de "No seguro".
   - La oferta de la web dura hasta el 02/12/2026: hay que alargarla también
     en Etsy, para que coincidan.
-  - Rehacer las infografías con texto para que digan AURA LIGHTS.
   - La oferta de Black Friday termina el 02/12/2026. Para Navidad hay
     preparada una fecha límite de pedido (10/12/2026), pero ahora mismo
     no se muestra en la página.
@@ -341,3 +341,10 @@ CAMBIOS DEL 30/11/2026
   - Web, pantallas medianas: menú hamburguesa por debajo de 1180 px, Aurora
     en Destacadas cuando pasan a 3 columnas, botón Comprar debajo del
     precio entre 1021 y 1300 px y Aurora centrada en "De día a noche".
+
+CAMBIOS DEL 01/12/2026
+----------------------
+  - Dominio: corregido en Hostinger un registro A mal escrito
+    (185.199.111.15 -> 185.199.111.153). Era lo que impedía que
+    auralights.es (sin www) funcionara. HTTPS activado en GitHub.
+  - Infografías de las seis lámparas: "AURA DESIGN" pasa a "AURA LIGHTS".
